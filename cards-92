@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عامان من الاجتهاد والطموح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-soft: #fff6f8;
+      --bg-rose: #fde7ed;
+      --rose-gold: #b76e79;
+      --rose-gold-deep: #8c4a56;
+      --rose-light: #f6d5de;
+      --text-main: #3d272d;
+      --text-muted: #785860;
+      --border-gold: rgba(183, 110, 121, 0.32);
+      --shadow-soft: 0 20px 50px rgba(140, 74, 86, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top right, #ffe3eb 0%, transparent 45%),
+        radial-gradient(circle at bottom left, #f9d8e2 0%, transparent 50%),
+        linear-gradient(160deg, var(--bg-soft), var(--bg-rose));
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 28px 14px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 14px;
+      height: 20px;
+      border-radius: 70% 30% 70% 30%;
+      background: linear-gradient(135deg, rgba(244, 179, 196, 0.8), rgba(196, 129, 141, 0.55));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(110vh) translateX(65px) rotate(340deg);
+        opacity: 0;
+      }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: rgba(255, 253, 253, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--rose-light);
+      color: var(--rose-gold-deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--rose-gold-deep);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .intro-box {
+      max-width: 590px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .intro-lead {
+      font-size: 1.04rem;
+      line-height: 1.9;
+      color: var(--text-main);
+      background: rgba(246, 213, 222, 0.35);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-gold);
+      background: #fff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 15px;
+      padding: 13px 22px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-deep));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(140, 74, 86, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--rose-light);
+      color: var(--rose-gold-deep);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-save {
+      background: #3d272d;
+      color: #fff6f8;
+    }
+
+    .card-section {
+      display: none;
+      margin-top: 28px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .card-section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .canvas-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 16px 36px rgba(140, 74, 86, 0.16);
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .signature-note {
+      margin-top: 24px;
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: var(--rose-gold-deep);
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: #9e2a42;
+      font-size: 0.92rem;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <main class="wrapper">
+    <section class="hero-card">
+      <div class="badge">بطاقة تفاعلية • 92 رسالة</div>
+      <h1>عامان من الاجتهاد والطموح</h1>
+
+      <div class="intro-box">
+        <p class="intro-lead">
+          مرّت سنتان حافلتان بالحضور والعمل والأسئلة التي صقلت مهاراتكِ، واليوم تقفين على أعتاب مرحلة أوسع تتطلب منكِ وضوحاً أعمق ومبادرة أثبتِ أنكِ أهلٌ لها.
+        </p>
+        <p class="subtitle">
+          اكتبي اسمكِ لتصلكِ رسالة تحفيزية خاصة من بين 92 رسالة مصممة لمواصلة رحلتكِ بثقة ووضوح، مع إمكانية حفظ بطاقتكِ كصورة.
+        </p>
+      </div>
+
+      <div class="form-box">
+        <input type="text" id="studentName" placeholder="اكتبي اسمكِ هنا" maxlength="45" autocomplete="off" />
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="showBtn">اعرضي رسالتي</button>
+        </div>
+      </div>
+
+      <div class="card-section" id="cardSection">
+        <div class="canvas-frame">
+          <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="anotherBtn">رسالة أخرى</button>
+          <button type="button" class="btn-save" id="saveBtn">حفظ البطاقة كصورة</button>
+        </div>
+      </div>
+
+      <div class="signature-note">معلمتكم : فوزية القثامي</div>
+    </section>
+  </main>
+
+  <script>
+    const messages = [
+      "عامان أثبتا أن خطواتكِ قادرة على صناعة فارق حقيقي، والمرحلة القادمة مساحة أوسع لإبراز قدراتكِ.",
+      "كل جهد بذلتِه أصبح رصيداً يخدمكِ، وما ينتظركِ أكبر مما وقفتِ عنده اليوم.",
+      "طريقكِ لا يُقاس بالبدايات بل بصلابتكِ في الاستمرار، وأنتِ تملكين ما يكفي للمواصلة.",
+      "الطموح الذي رافقكِ في الصف هو نفسه الوقود الذي سيفتح لكِ أبواباً لم تطرقِها بعد.",
+      "تراكمت خبرتكِ خلال سنتين، والآن حان وقت تحويل هذا الوعي إلى إنجازات ملموسة.",
+      "لا تتوقفي عند حدود المألوف؛ فالمهارات التي طوّرتِها تمنحكِ حق المنافسة بثقة.",
+      "الوضوح الذي صنعتِه في عامين كافٍ لتحدي أصعب المحطات القادمة دون تردد.",
+      "كل سؤال طرحتِه وكل محاولة لم تكتمل كانت تدريباً على الثبات الذي يسبق الوصول.",
+      "مستقبلكِ لا يُنتظر بالصدفة، بل يُبنى بقراراتكِ اليومية وبنفس الحضور الذي عُرفتِ به.",
+      "المساحة أمامكِ مفتوحة لتجربة أفكار جديدة، واختبار حدودكِ، وصياغة حضوركِ بنفسكِ.",
+      "قوة الطالب الحقيقي تظهر حين ينتقل من متابعة المنهج إلى قيادة مساره الخاص.",
+      "عامان من الالتزام صقلا أدواتكِ؛ استخدميها الآن في مشاريع وأهداف تليق بعقلكِ.",
+      "العثرات القديمة لم تعد عوائق، بل صارت بيانات دقيقة تساعدكِ على اختيار الطريق الأذكى.",
+      "ثقتكِ بنفسكِ تتسع كلما تذكرتِ كمّ الدروس التي تجاوزتِها بنجاح خلال السنتين.",
+      "القادم يطلب نفساً أطول وذهناً أهدأ، وكلاهما أصبح أقوى في تجربتكِ الأخيرة.",
+      "أنتِ لستِ مضطرة لتشبهي أحداً؛ بصمتكِ تتكوّن حين تلتقي معرفتكِ بمبادرتكِ.",
+      "كل ساعة مراجعة تركت أثراً في طريقة تفكيركِ، والآن جاء دور التطبيق الأوسع.",
+      "التفوق المستدام يبدأ من عادة صغيرة تحافظين عليها بعد انتهاء الفصل الدراسي.",
+      "ما جمعتِه من انضباط خلال عامين هو أفضل درع أمام تقلبات البدايات الجديدة.",
+      "لا تستهيني بقدرتكِ على إعادة ترتيب أولوياتكِ؛ هذه المهارة تحسم سباقات طويلة.",
+      "المرحلة المقبلة تكافئ من يقرأ التفاصيل، ويطرح الأسئلة الصحيحة، ولا يخشى التعديل.",
+      "أثبتِّ أنكِ قادرة على التكيّف، وهذه الصفة وحدها تختصر نصف الطريق نحو القمة.",
+      "حافظي على فضولكِ العلمي والعملي؛ فهو الذي يبقيكِ متقدمة حتى بعد تغيّر الظروف.",
+      "النجاح الكبير غالباً ما يبدأ من قرار هادئ بأن ترفعي سقف توقعاتكِ عن نفسكِ.",
+      "لديكِ الآن قاعدة صلبة من الفهم، والخطوة التالية هي تحويلها إلى أثر يُرى.",
+      "الضغوط التي مررتِ بها كشفت متانتكِ، والآن يمكنكِ التحرك بخفة أكبر.",
+      "كل محطة جديدة هي اختبار لإبداعكِ لا لخوفكِ، فادخليها بعقلية المستكشف.",
+      "الاستمرارية في الخفاء تصنع الفارق الذي يلاحظه الجميع في اللحظة المناسبة.",
+      "لا تقيسي قيمتكِ بنتيجة يوم واحد؛ ميزانكِ الحقيقي هو تطوركِ عبر عامين.",
+      "المعرفة التي اكتسبتِها تصبح حقيقية حين تستخدمينها لحل مشكلة واقعية.",
+      "أمامكِ فرصة لإعادة تعريف طموحكِ بزاوية أعمق وأكثر نضجاً من أي وقت مضى.",
+      "الهدوء تحت الضغط مهارة نادرة، وقد أظهرتِ مؤشرات واضحة على امتلاكها.",
+      "المنافسة الحقيقية هي مع نسختكِ السابقة، وأنتِ تملكين سجلاً يستحق البناء عليه.",
+      "اختاري أهدافاً تختبر ذكاءكِ وتصقل إرادتكِ، فالأعمال السهلة لا تبني قادة.",
+      "كل فكرة تبدو مبكرة اليوم قد تكون مشروعكِ الأبرز بعد سنوات قليلة.",
+      "الانضباط الذي مارستِه في القاعات الدراسية هو نفسه الذي يصنع حريتكِ لاحقاً.",
+      "لا تنتظري اللحظة المثالية للانطلاق؛ ابدأي بما تملكين ثم طوّري أثناء الحركة.",
+      "القدرة على التعلّم الذاتي هي أثمن ما خرجتِ به من هذه الرحلة.",
+      "تحديات الغد تحتاج إلى جرأة في الطرح ودقة في التنفيذ، وكلاهما في متناولكِ.",
+      "ما بُني على جهد حقيقي لا ينهار بتغيّر العناوين أو المراحل.",
+      "اجعلي من ملاحظاتكِ السابقة بوصلة لا قيداً، فالتصحيح جزء من التقدم.",
+      "الطموح الناضج يختار العمق على الاستعجال، ويصبر حتى تكتمل الصورة.",
+      "أنتِ قادرة على بناء مسار مهني وأكاديمي مختلف تماماً إذا التزمتِ بالتطوير المستمر.",
+      "الفرص لا تكتفي بالمنضبطين فقط، بل تبحث عن أصحاب المبادرة الواضحة.",
+      "كل مهارة جديدة تضيفينها الآن ترفع قيمة حضوركِ في أي فريق تعملين معه.",
+      "لا تقللي من أثر التنظيم؛ فهو الذي يحوّل الرغبة في النجاح إلى جدول قابل للتنفيذ.",
+      "عامان من التجربة منحتاكِ حاسة أسرع لالتقاط الفكرة الجيدة واستبعاد الضجيج.",
+      "الاختلاف الحقيققي يبدأ عندما ترفضين الاكتفاء بالحد الأدنى المطلوب.",
+      "أمامكِ مساحة واسعة لصناعة اسم يُعرف بالجدية والوضوح والابتكار.",
+      "المثابرة ليست عناداً أعمى، بل قدرة على العودة للهدف بعد كل مراجعة.",
+      "استثمري في لغتكِ، وأدواتكِ الرقمية، وقدرتكِ على الإقناع؛ فهي مفاتيح المرحلة القادمة.",
+      "التجارب التي بدت صعبة في حينها صارت الآن مادة خام لقوتكِ القادمة.",
+      "القيادة تبدأ من إدارة الذات، وقد خطوتِ خطوات واضحة في هذا الاتجاه.",
+      "لا تتركي شغفكِ دون إطار؛ ضعي له مواعيد، ومخرجات، ومعايير قياس.",
+      "المرحلة الجديدة تمنحكِ حرية أكبر في الاختيار، فاختاري ما يرفع مستواكِ.",
+      "كل خطوة مدروسة اليوم توفر عليكِ سنوات من التخبط لاحقاً.",
+      "حضوركِ السابق يثبت أنكِ لا تكتفين بالمشاهدة، بل تشاركين وتُضيفين.",
+      "اجعلي التعلّم عادة دائمة لا مرتبطة بمقاعد الدراسة أو مواعيد الاختبارات.",
+      "القوة الحقيقية تكمن في تحويل النقد إلى خطة تحسين خلال ساعات.",
+      "لديكِ ما يكفي من الجرأة لتجربة مسارات غير تقليدية وبناء قيمة خاصة بكِ.",
+      "الوضوح في الهدف يختصر نصف التعب، فحدّدي ما تريدينه بدقة ثم تحركي.",
+      "كل إنجاز صغير راكمتِه خلال السنتين هو لبنة في مشروعكِ الأكبر.",
+      "المرونة الذهنية ستجعلكِ أسبق بخطوة عندما تتبدّل الأدوات والمعايير.",
+      "لا تؤجلي تطوير نفسكِ إلى ما بعد الاستقرار؛ التطوير هو الذي يصنع الاستقرار.",
+      "أثبتِّ أنكِ تتحملين المسؤولية، وهذا وحده يرفع سقف الثقة الممنوحة لكِ.",
+      "الطريق إلى التميز لا يخلو من المنعطفات، لكنه يمكِّن من يثبت عليه.",
+      "استفيدي من كل بيئة تدخلينها لتأخذي منها أفضل ما فيها ثم تنتقلي للأعلى.",
+      "التركيز على الجودة يبني سمعة طويلة العمر لا تطفئها المواسم.",
+      "الخطوة الأولى في أي مجال جديد أصعبها، وقد تدربتِ على تجاوز الصعاب من قبل.",
+      "صوتكِ وأفكاركِ يستحقان أن يُصاغا بلغة واثقة ومستندة إلى عمل حقيقي.",
+      "الالتزام بالوقت والمنهجية يضعانكِ في مقدمة الصفوف دون ضجيج.",
+      "كل مرحلة تغلقينها تفتح مختبراً جديداً لاختبار قدرتكِ على الابتكار.",
+      "لا تبحثي عن الضمانات الكاملة؛ اصنعي قوتكِ من خلال الاستعداد المستمر.",
+      "ما تعلّمتِه من الانضباط الجماعي والفردي يشكّل أساساً متيناً لقادم الأيام.",
+      "الطموح الحقيقي لا يتوقف عند الشهادات، بل يمتد إلى الأثر الذي تتركينه.",
+      "واجهي التحديات القادمة بمنطق واضح، وخطوات قابلة للقياس، وعزيمة لا تلين.",
+      "كل تجربة جديدة تضيف زاوية إضافية لرؤيتكِ، فكوني سبّاقة في خوضها.",
+      "القدرة على إنهاء ما بدأتِه هي الميزة التي تميّز المجتهد عن غيره.",
+      "اجعلي طموحكِ يسبق مخاوفكِ، واختاري دائماً المسار الذي يوسّع مدارككِ.",
+      "عامان من الاجتهاد منحتاكِ حق الانتقال إلى مستوى أعلى من التحدي.",
+      "التميز لا يأتي فجأة؛ هو حصيلة تكرار ذكي وتصحيح مستمر.",
+      "استعدي لمرحلة تطلب منكِ مبادرة أكبر، فأنتِ مؤهلة لذلك.",
+      "القيمة التي تصنعينها بيديكِ وعقلكِ هي أكثر ما يبقى ويتطور.",
+      "لا تقفي عند حدود ما طُلب منكِ؛ أضيفي دائماً لمسة إتقان تخصّكِ.",
+      "المستقبل يفتح ذراعيه لمن يجمع بين الوضوح الذهني والعمل الدؤوب.",
+      "كل سؤال بلا إجابة اليوم هو دعوة للبحث وبناء معرفة أعمق غداً.",
+      "أنتِ في موقع يسمح لكِ بصناعة قصة نجاح مختلفة بتفاصيلها ونتائجها.",
+      "الاستعداد الجيد يحوّل المفاجآت إلى فرص، وهذه عادتكِ التي لا تتغير.",
+      "حافظي على اتزانكِ بين الحماس والواقعية؛ فبهذا التوازن تُحسم المشاريع الكبرى.",
+      "ما حققتِه خلال العامين ليس النهاية، بل نقطة الانطلاق الأكثر نضجاً.",
+      "اختاري دائماً أن تكوني صاحبة أثر، وصاحبة قرار، وصاحبة تطور مستمر.",
+      "المرحلة القادمة ملك من يواصل التعلّم بصمت ويحوّل كل تجربة إلى تقدم."
+    ];
+
+    const petalsLayer = document.getElementById("petalsLayer");
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${7 + Math.random() * 7}s`;
+      petal.style.animationDelay = `${Math.random() * 6}s`;
+      petal.style.transform = `scale(${0.7 + Math.random() * 0.7})`;
+      petalsLayer.appendChild(petal);
+    }
+
+    const nameInput = document.getElementById("studentName");
+    const errorMsg = document.getElementById("errorMsg");
+    const showBtn = document.getElementById("showBtn");
+    const anotherBtn = document.getElementById("anotherBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const cardSection = document.getElementById("cardSection");
+    const canvas = document.getElementById("cardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let currentMessageIndex = 0;
+    let currentName = "";
+
+    function pickMessageIndex(name, excludeIndex = -1) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = (hash * 31 + name.charCodeAt(i)) % 1000000007;
+      }
+      let idx = hash % messages.length;
+      if (excludeIndex !== -1 && messages.length > 1) {
+        idx = (excludeIndex + 1 + (hash % (messages.length - 1))) % messages.length;
+      }
+      return idx;
+    }
+
+    function wrapArabicText(context, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currentY = y;
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (context.measureText(testLine).width > maxWidth && line) {
+          context.fillText(line, x, currentY);
+          line = words[i];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        context.fillText(line, x, currentY);
+      }
+    }
+
+    function drawCard(name, msgIndex) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, "#fff7f9");
+      bgGrad.addColorStop(0.55, "#fdebf0");
+      bgGrad.addColorStop(1, "#f7d7e1");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = "#b76e79";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(48, 48, w - 96, h - 96);
+
+      ctx.strokeStyle = "rgba(183, 110, 121, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(66, 66, w - 132, h - 132);
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.direction = "rtl";
+
+      ctx.fillStyle = "#9c5662";
+      ctx.font = "700 32px 'Tajawal', sans-serif";
+      ctx.fillText(`رسالة رقم ${msgIndex + 1} من 92`, w / 2, 185);
+
+      ctx.fillStyle = "#7a3b47";
+      ctx.font = "700 66px 'Amiri', serif";
+      ctx.fillText("عامان من الاجتهاد والطموح", w / 2, 290);
+
+      ctx.fillStyle = "#b76e79";
+      ctx.font = "700 54px 'Amiri', serif";
+      ctx.fillText(name, w / 2, 430);
+
+      ctx.strokeStyle = "rgba(183, 110, 121, 0.5)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 140, 485);
+      ctx.lineTo(w / 2 + 140, 485);
+      ctx.stroke();
+
+      ctx.fillStyle = "#3d272d";
+      ctx.font = "700 44px 'Tajawal', sans-serif";
+      wrapArabicText(ctx, messages[msgIndex], w / 2, 610, 820, 74);
+
+      ctx.fillStyle = "#8c4a56";
+      ctx.font = "700 42px 'Amiri', serif";
+      ctx.fillText("معلمتكم : فوزية القثامي", w / 2, h - 150);
+    }
+
+    function renderForStudent(forceNext = false) {
+      const cleaned = nameInput.value.trim();
+      if (!cleaned) {
+        errorMsg.textContent = "فضلاً اكتبي اسمكِ أولاً.";
+        return;
+      }
+      errorMsg.textContent = "";
+
+      if (!forceNext || cleaned !== currentName) {
+        currentName = cleaned;
+        currentMessageIndex = pickMessageIndex(cleaned, -1);
+      } else {
+        currentMessageIndex = pickMessageIndex(cleaned, currentMessageIndex);
+      }
+
+      drawCard(currentName, currentMessageIndex);
+      cardSection.classList.add("active");
+      cardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    showBtn.addEventListener("click", () => renderForStudent(false));
+    anotherBtn.addEventListener("click", () => renderForStudent(true));
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") renderForStudent(false);
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      const safeName = (currentName || "بطاقة").replace(/\s+/g, "_");
+      link.download = `بطاقة_${safeName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
